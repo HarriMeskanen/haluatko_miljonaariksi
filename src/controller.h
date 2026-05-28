@@ -8,6 +8,7 @@
 #include <QQmlContext>
 #include <QObject>
 #include <QString>
+#include <QDir>
 #include <QFile>
 #include <QTextStream>
 #include <vector>
@@ -60,6 +61,7 @@ signals:
 
 
 private:
+    QString questionFilePath() const;
     Game *game_;
     QGuiApplication *app_;
     QQmlApplicationEngine *engine_;

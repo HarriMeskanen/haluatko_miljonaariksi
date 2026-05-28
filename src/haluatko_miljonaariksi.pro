@@ -44,3 +44,13 @@ DISTFILES +=
 
 RC_FILE = windowsResource.rc
 
+win32 {
+    CONFIG(debug, debug|release) {
+        QUESTIONS_TARGET = $$OUT_PWD/debug/questions.txt
+    } else {
+        QUESTIONS_TARGET = $$OUT_PWD/release/questions.txt
+    }
+
+    QMAKE_POST_LINK += copy /y $$shell_path($$PWD/questions/kysymystiedosto.txt) $$shell_path($$QUESTIONS_TARGET)
+}
+

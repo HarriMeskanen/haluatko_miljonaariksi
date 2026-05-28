@@ -7,19 +7,21 @@ Controller::Controller(Game *game, QGuiApplication *app, QQmlApplicationEngine *
     engine_->rootContext()->setContextProperty("model", game_);
     connect(game_, &Game::stateChanged, this, &Controller::gameStateChanged);
     connect(game_, &Game::stepSignal, this, &Controller::modelStep);
-    initializeGame(QUrl("qrc:/questions/kysymystiedosto.txt"));
+    initializeGame(QUrl());
+}
+
+
+QString Controller::questionFilePath() const
+{
+    return QDir(QCoreApplication::applicationDirPath()).filePath("questions.txt");
 }
 
 
 void Controller::initializeGame(QUrl url)
 {
-    QString path;
+    Q_UNUSED(url);
 
-    if(url.isLocalFile())
-        path = url.toLocalFile();
-    else if(url.scheme() == "qrc")
-        path = ":" + url.path();
-    else path = url.path();
+    QString path = questionFilePath();
 
     if(path == filePath_)
         return;
