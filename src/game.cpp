@@ -198,6 +198,10 @@ void Game::LLAUDIENCE()
     emit voteResults(votes[0], votes[1], votes[2], votes[3]);
 }
 
+void Game::takeAShotAndRetry()
+{
+    
+}
 
 void Game::setQuestion()
 {

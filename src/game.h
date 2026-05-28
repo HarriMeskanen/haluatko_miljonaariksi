@@ -32,6 +32,7 @@ public:
     void start();
     void stop();
     void setQuestion();
+    void takeAShotAndRetry();
     bool isCorrect(int guess);
     int correct();
     inline bool winStatus(){return winStatus_;}

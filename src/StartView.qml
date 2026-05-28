@@ -12,7 +12,7 @@ Item {
         anchors.fill: startView
         width: view.width
         height: view.height
-        source: "qrc:/images/logo.png"
+        source: "qrc:/images/eetu-special.png"
     }
 
     Connections{
@@ -21,7 +21,6 @@ Item {
             playButton.borderColor = controller.gameStateToColor()
         }
     }
-
 
     ColumnLayout{
         id: menu
@@ -33,50 +32,14 @@ Item {
 
         DefaultButton{
             id: playButton
+            Layout.alignment: Qt.AlignHCenter
+            Layout.fillWidth: false
+            Layout.fillHeight: false
+            Layout.preferredWidth: 220
+            Layout.preferredHeight: 60
             text: "PELAA"
             borderColor: controller.gameStateToColor()
             onAction: controller.startGame()
-        }
-
-        RowLayout{
-            id: setFile
-            width: parent.width
-
-            DefaultButton{
-                id: fileButton
-                text: "VALITSE KYSYMYSTIEDOSTO"
-                pointSize: setFontSize()/1.1
-                radius: playButton.width/64
-                onAction: showLoadUrl()
-            }
-
-            Rectangle{
-                id: reverseButton
-                color: "black"
-                border.color: "gold"
-                border.width: playButton.width*0.005
-                radius: playButton.width/64
-                Layout.fillHeight: true
-                Layout.preferredWidth: height
-
-                Image {
-                    anchors.fill: reverseButton
-                    source: "qrc:/images/refresh.png"
-                }
-
-                MouseArea{
-                    id: mousearea
-                    anchors.fill: reverseButton
-                    hoverEnabled: true
-                    onHoveredChanged: reverseButton.color = mousearea.containsMouse ? "midnightblue" : "black"
-                    onClicked: controller.reverseGame()
-                }
-            }
-        }
-        DefaultButton{
-            id: quitButton
-            text: "LOPETA"
-            onAction: quit()
         }
     }
     SettingsMenu{

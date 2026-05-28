@@ -8,7 +8,7 @@ Item {
     Image {
         id: background
         anchors.fill: endView
-        source: "qrc:/images/logo.png"
+        source: "qrc:/images/eetu-special.png"
     }
 
     Connections{

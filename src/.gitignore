@@ -2,6 +2,15 @@ compile_commands.json
 windowsResource.aps
 haluatko_miljonaariksi.pro.user
 
+# Qt/qmake build artifacts when building from src/
+debug/
+release/
+Makefile
+Makefile.Debug
+Makefile.Release
+object_script.*
+.qmake.stash
+
 # Compiled source #
 ###################
 *.com

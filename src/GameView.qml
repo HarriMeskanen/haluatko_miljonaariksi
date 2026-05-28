@@ -11,7 +11,7 @@ Item {
         width: view.width
         height: view.height
         anchors.fill: view
-        source: "qrc:/images/logo.png"
+        source: "qrc:/images/eetu-special.png"
     }
 
     Connections{

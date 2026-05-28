@@ -7,14 +7,19 @@ Controller::Controller(Game *game, QGuiApplication *app, QQmlApplicationEngine *
     engine_->rootContext()->setContextProperty("model", game_);
     connect(game_, &Game::stateChanged, this, &Controller::gameStateChanged);
     connect(game_, &Game::stepSignal, this, &Controller::modelStep);
+    initializeGame(QUrl("qrc:/questions/kysymystiedosto.txt"));
 }
 
 
 void Controller::initializeGame(QUrl url)
 {
-    std::string path = url.path().toStdString();
-    //  "/C:/..." --> "C:/..."
-    path = path.substr(1, path.length());
+    QString path;
+
+    if(url.isLocalFile())
+        path = url.toLocalFile();
+    else if(url.scheme() == "qrc")
+        path = ":" + url.path();
+    else path = url.path();
 
     if(path == filePath_)
         return;
@@ -81,6 +86,11 @@ void Controller::viewStep(int action)
     case B:
     case C:
     case D:
+        if(game_->state() == ON && !game_->isCorrect(action))
+        {
+            emit tryAgain();
+            break;
+        }
         game_->step(action);
         break;
 
@@ -106,17 +116,21 @@ void Controller::viewStep(int action)
 
 std::vector<Question*>* Controller::readFileAndCreateQuestions()
 {
-    std::ifstream file(filePath_);
+    QFile file(filePath_);
     std::string line;
 
     Question* q = nullptr;
     auto *QV = new std::vector<Question*>();
 
-    if(file.is_open())
+    if(file.open(QIODevice::ReadOnly | QIODevice::Text))
     {
+        QTextStream in(&file);
+        in.setCodec("UTF-8");
+
         // read lines
-        while(std::getline(file, line))
+        while(!in.atEnd())
         {
+            line = in.readLine().toStdString();
             std::vector<std::string> v;
             size_t ii = 0;
             size_t jj = 0;

@@ -21,7 +21,8 @@ SOURCES += \
 RESOURCES += \
     img.qrc \
     sfx.qrc \
-    qml.qrc
+    qml.qrc \
+    question.qrc
 
 # Additional import path used to resolve QML modules in Qt Creator's code model
 QML_IMPORT_PATH =

@@ -7,8 +7,10 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QObject>
+#include <QString>
+#include <QFile>
+#include <QTextStream>
 #include <vector>
-#include <fstream>
 
 
 enum playerAction {A, B, C, D, LL5050 = 5050, LL5060 = 5060, LLAUDIENCE = 100, CONCEDE = -1};
@@ -52,6 +54,7 @@ signals:
     void gameStarts();
     void gameEnds(int status, int correct);
     void gameContinues(int correct);
+    void tryAgain();
     void gameStateChanged();
     void errorSignal(int error);
 
@@ -60,7 +63,7 @@ private:
     Game *game_;
     QGuiApplication *app_;
     QQmlApplicationEngine *engine_;
-    std::string filePath_;
+    QString filePath_;
 };
 
 #endif // CONTROLLER_H

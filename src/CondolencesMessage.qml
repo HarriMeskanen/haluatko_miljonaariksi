@@ -16,7 +16,7 @@ Rectangle {
     Column{
         anchors.centerIn: parent
         Text{
-            text: "Hävisit. Voitit kuitenkin " + message.prize + "e."
+            text: "Hävisit. Olisiko sittenkin pitänyt ottaa se shotti?"
             color: "white"
             font.pointSize: setFontSize()
         }

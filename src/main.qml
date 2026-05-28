@@ -137,6 +137,13 @@ Window {
         }
     }
 
+    function showTryAgainMessage(){
+        var msg_component = Qt.createComponent("ErrorMessage.qml")
+        if(msg_component.status === Component.Ready){
+            var msg_object = msg_component.createObject(view, {"text": "Väärin. Ota shotti ja yritä uudelleen."})
+        }
+    }
+
     function showCondolencesMessage(correctIndex){
         var msg_component = Qt.createComponent("CondolencesMessage.qml")
         if(msg_component.status === Component.Ready){
@@ -202,6 +209,9 @@ Window {
         }
         onGameContinues:{
             showCongratulationMessage()
+        }
+        onTryAgain:{
+            showTryAgainMessage()
         }
         onErrorSignal:{
             showErrorMessage(error)

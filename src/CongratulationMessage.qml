@@ -13,7 +13,7 @@ Rectangle{
 
     Text{
         id: messageText
-        text: "Onneksi olkoon, voitit " + controller.gameRoundToPrize() + " euroa!"
+        text: "Onneksi olkoon, olet askeleen lähempänä alttaria..."
         color: "white"
         anchors.centerIn: message
         font.pointSize: setFontSize()*0.9
